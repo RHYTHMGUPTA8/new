@@ -1,0 +1,111 @@
+id,review_text,sentiment,category,timestamp
+1,"The product quality is amazing and delivery was fast.",positive,Product Quality,2024-01-01
+2,"Excellent customer service, very satisfied!",positive,Customer Service,2024-01-02
+3,"Great experience, will buy again.",positive,Product Quality,2024-01-03
+4,"Loved the packaging and the support team was helpful.",positive,Customer Service,2024-01-04
+5,"The app is smooth and easy to use.",positive,App Experience,2024-01-05
+6,"Very disappointed with the product.",negative,Product Quality,2024-01-06
+7,"Delivery was late and customer service was rude.",negative,Delivery,2024-01-07
+8,"The product stopped working after two days.",negative,Product Quality,2024-01-08
+9,"Terrible experience, waste of money.",negative,Pricing,2024-01-09
+10,"App crashes frequently and is slow.",negative,App Experience,2024-01-10
+11,"The product is okay.",neutral,Product Quality,2024-01-11
+12,"Average experience.",neutral,Product Quality,2024-01-12
+13,"It works as expected.",neutral,Product Quality,2024-01-13
+14,"Nothing special but not bad either.",neutral,Product Quality,2024-01-14
+15,"The delivery time was standard.",neutral,Delivery,2024-01-15
+16,"Absolutely love this product! Best purchase ever.",positive,Product Quality,2024-01-16
+17,"Fast shipping and the item was exactly as described.",positive,Delivery,2024-01-17
+18,"The customer support resolved my issue instantly. Awesome!",positive,Customer Service,2024-01-18
+19,"Price is totally worth it. High quality product.",positive,Pricing,2024-01-19
+20,"The interface is intuitive and beautiful. Love it!",positive,App Experience,2024-01-20
+21,"Not satisfied at all. The color was completely different.",negative,Product Quality,2024-01-21
+22,"Worst delivery experience ever. Package arrived damaged.",negative,Delivery,2024-01-22
+23,"Pathetic customer support. They ignored my complaint.",negative,Customer Service,2024-01-23
+24,"Way too expensive for such poor quality.",negative,Pricing,2024-01-24
+25,"The app keeps logging me out. So frustrating!",negative,App Experience,2024-01-25
+26,"Decent product, nothing extraordinary.",neutral,Product Quality,2024-01-26
+27,"Delivery was on time. Packaging was fine.",neutral,Delivery,2024-01-27
+28,"Customer service was polite but couldn't resolve my issue.",neutral,Customer Service,2024-01-28
+29,"Pricing is in line with market standards.",neutral,Pricing,2024-01-29
+30,"The app has basic features, works okay.",neutral,App Experience,2024-01-30
+31,"Superb quality! I was genuinely impressed.",positive,Product Quality,2024-02-01
+32,"Received my order ahead of schedule. Very happy!",positive,Delivery,2024-02-02
+33,"The support agent was incredibly helpful and patient.",positive,Customer Service,2024-02-03
+34,"Great value for money. Highly recommend!",positive,Pricing,2024-02-04
+35,"This app is a game changer. So well designed!",positive,App Experience,2024-02-05
+36,"Product quality is really bad. Broke on first use.",negative,Product Quality,2024-02-06
+37,"Late delivery ruined my plans. Very unprofessional.",negative,Delivery,2024-02-07
+38,"No one answered my support ticket for 3 days. Terrible.",negative,Customer Service,2024-02-08
+39,"Overpriced junk. Complete waste of money.",negative,Pricing,2024-02-09
+40,"App is buggy and crashes on startup. Needs fixing.",negative,App Experience,2024-02-10
+41,"Product works fine. Nothing to complain about.",neutral,Product Quality,2024-02-11
+42,"Shipping took the expected time frame.",neutral,Delivery,2024-02-12
+43,"Support team was available. Response was generic.",neutral,Customer Service,2024-02-13
+44,"Price is fair for what you get.",neutral,Pricing,2024-02-14
+45,"App loads quickly but lacks some features.",neutral,App Experience,2024-02-15
+46,"Brilliant product. Exceeded my expectations completely!",positive,Product Quality,2024-02-16
+47,"Lightning fast delivery! Got it the very next day.",positive,Delivery,2024-02-17
+48,"Amazingly helpful support. They went above and beyond.",positive,Customer Service,2024-02-18
+49,"Unbeatable price for premium quality. Will order more.",positive,Pricing,2024-02-19
+50,"Love the dark mode on the app! Very sleek UI.",positive,App Experience,2024-02-20
+51,"The product looks cheap and feels flimsy.",negative,Product Quality,2024-02-21
+52,"Package was lost in transit. No help from courier.",negative,Delivery,2024-02-22
+53,"Customer service kept transferring me to different agents.",negative,Customer Service,2024-02-23
+54,"They charged me twice. Refund still not processed.",negative,Pricing,2024-02-24
+55,"App does not work on my phone at all. Useless.",negative,App Experience,2024-02-25
+56,"Item is as advertised. No complaints.",neutral,Product Quality,2024-02-26
+57,"Delivery was neither fast nor slow.",neutral,Delivery,2024-02-27
+58,"Support was okay. Could be more thorough.",neutral,Customer Service,2024-02-28
+59,"The price is reasonable but not cheap.",neutral,Pricing,2024-03-01
+60,"App is functional. Gets the job done.",neutral,App Experience,2024-03-02
+61,"Totally worth every penny! Fantastic quality.",positive,Product Quality,2024-03-03
+62,"Express shipping was excellent. Very fast!",positive,Delivery,2024-03-04
+63,"The team helped me resolve a complex issue. Great job!",positive,Customer Service,2024-03-05
+64,"Best bang for the buck in this category.",positive,Pricing,2024-03-06
+65,"The app's UX is flawless. Pure joy to use.",positive,App Experience,2024-03-07
+66,"Received a defective product. Very let down.",negative,Product Quality,2024-03-08
+67,"My package arrived two weeks late. Unacceptable!",negative,Delivery,2024-03-09
+68,"Rude and dismissive customer service agents.",negative,Customer Service,2024-03-10
+69,"Hidden charges I wasn't told about. Deceptive pricing.",negative,Pricing,2024-03-11
+70,"Constant pop-up ads ruin the app experience.",negative,App Experience,2024-03-12
+71,"Product quality is average, met basic expectations.",neutral,Product Quality,2024-03-13
+72,"Delivery was standard. Nothing special.",neutral,Delivery,2024-03-14
+73,"Customer service replied but didn't fully help.",neutral,Customer Service,2024-03-15
+74,"Decent price for an average product.",neutral,Pricing,2024-03-16
+75,"The app works but the design feels outdated.",neutral,App Experience,2024-03-17
+76,"This is hands down the best product I've bought!",positive,Product Quality,2024-03-18
+77,"Free shipping and it arrived super fast!",positive,Delivery,2024-03-19
+78,"Outstanding customer care. Will definitely return.",positive,Customer Service,2024-03-20
+79,"Lowest price I found online. Very happy.",positive,Pricing,2024-03-21
+80,"App runs smoothly even on older phones. Impressive.",positive,App Experience,2024-03-22
+81,"Product broke after one week. Very disappointing.",negative,Product Quality,2024-03-23
+82,"Delivery person left package in the rain. Items ruined.",negative,Delivery,2024-03-24
+83,"I was on hold for 45 minutes. No resolution.",negative,Customer Service,2024-03-25
+84,"Refund was denied without valid reason. Angry!",negative,Pricing,2024-03-26
+85,"The app deleted all my data without warning. Terrible!",negative,App Experience,2024-03-27
+86,"It works, nothing more to say.",neutral,Product Quality,2024-03-28
+87,"Arrived on the estimated delivery date.",neutral,Delivery,2024-03-29
+88,"Support answered my question eventually.",neutral,Customer Service,2024-03-30
+89,"The price is average for the market.",neutral,Pricing,2024-03-31
+90,"App is stable but notifications are delayed.",neutral,App Experience,2024-04-01
+91,"Five stars! This product changed my life.",positive,Product Quality,2024-04-02
+92,"Super fast and secure delivery. Very impressed.",positive,Delivery,2024-04-03
+93,"Extremely helpful support team. Quick response!",positive,Customer Service,2024-04-04
+94,"Amazing deal! Great quality at an affordable price.",positive,Pricing,2024-04-05
+95,"This app is the best in its category. Love every feature!",positive,App Experience,2024-04-06
+96,"Not good quality. I expected much better.",negative,Product Quality,2024-04-07
+97,"3 days late and no update from the seller.",negative,Delivery,2024-04-08
+98,"Support team was unprofessional and unhelpful.",negative,Customer Service,2024-04-09
+99,"The product is not worth the price they charge.",negative,Pricing,2024-04-10
+100,"This app sucks. Crashes every 5 minutes.",negative,App Experience,2024-04-11
+101,"Product is average. Does what it says.",neutral,Product Quality,2024-04-12
+102,"Delivery took a few days longer than expected.",neutral,Delivery,2024-04-13
+103,"Support team is polite but slow.",neutral,Customer Service,2024-04-14
+104,"Pricing is okay, not a bargain.",neutral,Pricing,2024-04-15
+105,"The app is decent but could use more features.",neutral,App Experience,2024-04-16
+106,"Absolutely fantastic! Would recommend to everyone.",positive,Product Quality,2024-04-17
+107,"Delivery was prompt and packaging was very secure.",positive,Delivery,2024-04-18
+108,"The support team solved my problem in minutes. Excellent!",positive,Customer Service,2024-04-19
+109,"Best price online. No hidden fees. Transparent!",positive,Pricing,2024-04-20
+110,"The app updates are consistent and improve UX every time.",positive,App Experience,2024-04-21

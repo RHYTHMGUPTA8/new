@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SentimentIQ — Analytics Dashboard</title>
+    <meta name="description"
+        content="Real-time customer feedback analytics dashboard with sentiment distribution, category breakdown, trend analysis and keyword insights." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+
+<body class="dashboard-body">
+
+    <!-- ─── Navigation ─────────────────────────────────────────────────── -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="nav-logo"><i class="fas fa-brain"></i></div>
+            <span class="nav-title">Sentiment<span class="accent">IQ</span></span>
+        </div>
+        <div class="nav-links">
+            <a href="/" class="nav-link"><i class="fas fa-home"></i> Analyze</a>
+            <a href="/dashboard" class="nav-link active"><i class="fas fa-chart-bar"></i> Dashboard</a>
+            <a href="/export" class="nav-link export-link" title="Export as CSV">
+                <i class="fas fa-file-export"></i> Export
+            </a>
+            <a href="/clear" class="nav-link danger-link" title="Clear all data">
+                <i class="fas fa-trash-alt"></i>
+            </a>
+        </div>
+        <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+            <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+    </nav>
+
+    <!-- ─── Dashboard Layout ─────────────────────────────────────────────── -->
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <p class="sidebar-label">Navigation</p>
+                <a href="#kpis" class="sidebar-link"><i class="fas fa-tachometer-alt"></i> Overview</a>
+                <a href="#charts" class="sidebar-link"><i class="fas fa-chart-pie"></i> Charts</a>
+                <a href="#trend" class="sidebar-link"><i class="fas fa-chart-line"></i> Trend</a>
+                <a href="#keywords" class="sidebar-link"><i class="fas fa-key"></i> Keywords</a>
+                <a href="#wordcloud" class="sidebar-link"><i class="fas fa-cloud"></i> Word Cloud</a>
+                <a href="#recent" class="sidebar-link"><i class="fas fa-list"></i> Recent Reviews</a>
+            </div>
+            <div class="sidebar-section">
+                <p class="sidebar-label">Actions</p>
+                <a href="/" class="sidebar-link"><i class="fas fa-plus-circle"></i> Add Reviews</a>
+                <a href="/export" class="sidebar-link"><i class="fas fa-download"></i> Export CSV</a>
+                <a href="/clear" class="sidebar-link danger"><i class="fas fa-trash"></i> Clear Data</a>
+            </div>
+            <div class="sidebar-footer">
+                <p class="powered-by"><i class="fas fa-robot"></i> Powered by VADER + ML</p>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Content -->
+        <main class="dashboard-main">
+
+            <!-- ── Page Header ─────────────────────────────────────────────── -->
+            <div class="dashboard-header">
+                <div>
+                    <h1 class="dashboard-title">Analytics Dashboard</h1>
+                    <p class="dashboard-sub">Real-time customer sentiment insights</p>
+                </div>
+                <div class="header-actions">
+                    <div class="last-updated"><i class="fas fa-sync-alt fa-spin" id="refreshIcon"></i> <span
+                            id="lastUpdated">Loading…</span></div>
+                    <a href="/export" class="btn-primary small"><i class="fas fa-file-export"></i> Export CSV</a>
+                    <a href="/" class="btn-outline small"><i class="fas fa-plus"></i> Add Reviews</a>
+                </div>
+            </div>
+
+            <!-- ── Empty State ─────────────────────────────────────────────── -->
+            <div class="empty-state hidden" id="emptyState">
+                <div class="empty-icon"><i class="fas fa-inbox"></i></div>
+                <h2>No Reviews Yet</h2>
+                <p>Go to the Analyze page to submit individual reviews or upload a CSV file.</p>
+                <a href="/" class="btn-primary"><i class="fas fa-plus"></i> Add Reviews</a>
+            </div>
+
+            <!-- ── KPI Cards ───────────────────────────────────────────────── -->
+            <section class="kpi-grid" id="kpis">
+                <div class="kpi-card total">
+                    <div class="kpi-icon"><i class="fas fa-comments"></i></div>
+                    <div class="kpi-info">
+                        <p class="kpi-label">Total Reviews</p>
+                        <h2 class="kpi-value counter" data-target="0" id="kpiTotal">0</h2>
+                    </div>
+                    <div class="kpi-trend up"><i class="fas fa-arrow-trend-up"></i></div>
+                </div>
+                <div class="kpi-card positive">
+                    <div class="kpi-icon"><i class="fas fa-smile-beam"></i></div>
+                    <div class="kpi-info">
+                        <p class="kpi-label">Positive</p>
+                        <h2 class="kpi-value"><span class="counter" data-target="0" id="kpiPos">0</span>%</h2>
+                    </div>
+                    <div class="kpi-trend up"><i class="fas fa-arrow-up"></i></div>
+                </div>
+                <div class="kpi-card negative">
+                    <div class="kpi-icon"><i class="fas fa-frown"></i></div>
+                    <div class="kpi-info">
+                        <p class="kpi-label">Negative</p>
+                        <h2 class="kpi-value"><span class="counter" data-target="0" id="kpiNeg">0</span>%</h2>
+                    </div>
+                    <div class="kpi-trend down"><i class="fas fa-arrow-down"></i></div>
+                </div>
+                <div class="kpi-card neutral">
+                    <div class="kpi-icon"><i class="fas fa-meh"></i></div>
+                    <div class="kpi-info">
+                        <p class="kpi-label">Neutral</p>
+                        <h2 class="kpi-value"><span class="counter" data-target="0" id="kpiNeu">0</span>%</h2>
+                    </div>
+                    <div class="kpi-trend"><i class="fas fa-minus"></i></div>
+                </div>
+                <div class="kpi-card confidence">
+                    <div class="kpi-icon"><i class="fas fa-bullseye"></i></div>
+                    <div class="kpi-info">
+                        <p class="kpi-label">Avg. Confidence</p>
+                        <h2 class="kpi-value"><span class="counter" data-target="0" id="kpiConf">0</span>%</h2>
+                    </div>
+                    <div class="kpi-trend up"><i class="fas fa-robot"></i></div>
+                </div>
+            </section>
+
+            <!-- ── Charts Row 1 ────────────────────────────────────────────── -->
+            <section class="charts-row" id="charts">
+                <div class="chart-card pie-card">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-pie"></i> Sentiment Distribution</h3>
+                        <span class="chart-badge">Pie Chart</span>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="pieChart"></canvas>
+                    </div>
+                    <div class="chart-legend" id="pieLegend"></div>
+                </div>
+
+                <div class="chart-card bar-card">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-bar"></i> Category-wise Feedback</h3>
+                        <span class="chart-badge">Bar Chart</span>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="barChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── Trend Chart ─────────────────────────────────────────────── -->
+            <section class="chart-card full-width trend-card" id="trend">
+                <div class="chart-header">
+                    <h3><i class="fas fa-chart-line"></i> Sentiment Trend (Last 30 Reviews)</h3>
+                    <div class="trend-legend">
+                        <span class="tl positive"><i class="fas fa-circle"></i> Positive</span>
+                        <span class="tl negative"><i class="fas fa-circle"></i> Negative</span>
+                        <span class="tl neutral"><i class="fas fa-circle"></i> Neutral</span>
+                    </div>
+                </div>
+                <div class="chart-wrapper tall">
+                    <canvas id="lineChart"></canvas>
+                </div>
+            </section>
+
+            <!-- ── Keywords Row ─────────────────────────────────────────────── -->
+            <section class="keywords-row" id="keywords">
+                <div class="keyword-card">
+                    <div class="keyword-header positive-header">
+                        <i class="fas fa-thumbs-up"></i> Top Positive Keywords
+                    </div>
+                    <div class="keyword-list" id="positiveKeywords">
+                        <p class="empty-kw">No data yet</p>
+                    </div>
+                </div>
+                <div class="keyword-card">
+                    <div class="keyword-header negative-header">
+                        <i class="fas fa-thumbs-down"></i> Top Negative Keywords
+                    </div>
+                    <div class="keyword-list" id="negativeKeywords">
+                        <p class="empty-kw">No data yet</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── Word Cloud ──────────────────────────────────────────────── -->
+            <section class="chart-card full-width" id="wordcloud">
+                <div class="chart-header">
+                    <h3><i class="fas fa-cloud-word"></i> Word Cloud</h3>
+                    <span class="chart-badge">Top 30 keywords</span>
+                </div>
+                <div class="wordcloud-wrapper" id="wordCloudWrapper">
+                    <canvas id="wordCloudCanvas" width="800" height="300"></canvas>
+                </div>
+            </section>
+
+            <!-- ── Recent Reviews ──────────────────────────────────────────── -->
+            <section class="chart-card full-width" id="recent">
+                <div class="chart-header">
+                    <h3><i class="fas fa-list-ul"></i> Recent Reviews</h3>
+                    <span class="chart-badge">Last 10</span>
+                </div>
+                <div class="reviews-table-wrapper">
+                    <table class="reviews-table" id="reviewsTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Review</th>
+                                <th>Sentiment</th>
+                                <th>Category</th>
+                                <th>Confidence</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reviewsTableBody">
+                            <tr>
+                                <td colspan="6" class="empty-row">No reviews yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main><!-- end dashboard-main -->
+    </div><!-- end dashboard-layout -->
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    <script>
+        // ─── Theme Toggle ────────────────────────────────────────────────────────────
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const html = document.documentElement;
+
+        function applyTheme(theme) {
+            html.setAttribute('data-theme', theme);
+            themeIcon.className = theme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+            localStorage.setItem('theme', theme);
+        }
+        themeToggle.addEventListener('click', () => {
+            applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        });
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        applyTheme(savedTheme);
+
+        // ─── Sidebar Active Link ──────────────────────────────────────────────────────
+        document.querySelectorAll('.sidebar-link[href^="#"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelector(link.getAttribute('href'))
+                    ?.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+
+</html>
